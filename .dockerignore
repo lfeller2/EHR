@@ -1,0 +1,5 @@
+# Keep the build context clean — the image runs its own fresh `npm install`.
+node_modules
+npm-debug.log
+.env
+.git

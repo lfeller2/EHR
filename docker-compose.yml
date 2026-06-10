@@ -1,0 +1,39 @@
+# docker-compose.yml — runs the whole stack on your laptop with one command:
+#   docker compose up
+# It starts Postgres and the Keino app together, mirroring the cloud setup.
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: keino
+      POSTGRES_PASSWORD: keino
+      POSTGRES_DB: keino
+    ports:
+      - "5432:5432"
+    volumes:
+      - keino_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U keino"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgres://keino:keino@db:5432/keino
+      PORT: 8080
+    ports:
+      - "8080:8080"
+    volumes:
+      # Live-mount the front-end: changes to files in public/ show up with just
+      # a browser hard-refresh (Ctrl+Shift+R) — no rebuild needed.
+      # (Changes to server.js/db.js still need: docker compose up --build)
+      - ./public:/app/public
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  keino_pgdata:
