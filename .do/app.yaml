@@ -2,8 +2,6 @@
 # This describes the whole deployment so it's reproducible, not clicked together
 # by hand. You can either let the App Platform UI read this file, or paste it in
 # the "App Spec" editor.
-#
-# Before deploying, replace YOUR_GITHUB_USERNAME/keino-demo with your repo.
 
 name: keino-demo
 region: nyc
@@ -12,7 +10,7 @@ services:
   - name: web
     dockerfile_path: Dockerfile
     github:
-      repo: YOUR_GITHUB_USERNAME/keino-demo
+      repo: lfeller2/EHR
       branch: main
       deploy_on_push: true       # redeploys automatically every time you push
     http_port: 8080
